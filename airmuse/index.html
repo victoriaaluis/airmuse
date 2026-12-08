@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airmuse Prototype</title>
+<meta name="claude:search" content="Clickable high-fidelity prototype of Airmuse, a pixel-art music site in tan and brown. Log in or sign up, add and remove album covers on library shelves, write in a music journal, and view a profile collection.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="stage">
+ <h1 class="a logo">Airmuse</h1>
+ <div class="a bars" style="left:198px"></div><div class="a bars" style="left:993px"></div>
+ <div id="nav" hidden>
+  <button class="a ib" style="left:73px;top:17px" data-go="home" aria-label="Home"><img src="assets/home-icon.png" width="74" height="75" alt=""></button>
+  <button class="a ib" style="left:1296px;top:21px" data-go="profile" aria-label="Profile"><img src="assets/headphones.png" width="76" height="66" alt=""></button>
+ </div>
+ <div class="a panel" id="panel"></div>
+ <i class="a ln" style="left:43px;top:118px;width:6px;height:834px"></i><i class="a ln" style="left:1394px;top:118px;width:6px;height:834px"></i>
+ <i class="a ln" style="left:49px;top:112px;width:1347px;height:6px"></i><i class="a ln" style="left:49px;top:951px;width:1347px;height:6px"></i>
+
+ <div class="screen" id="loading" role="status" aria-label="Loading"><div class="a panel"></div><div class="a ring"></div><img class="a" src="assets/headphones.png" style="left:602px;top:426px" width="236" height="202" alt=""></div>
+
+ <div id="authbg"><div class="a auth"></div><img class="a" id="bgcd" src="assets/cd-background.png" style="left:80px;top:129px;opacity:.5" width="478" height="538" alt=""><img class="a" id="bgph" src="assets/headphones.png" style="left:1001px;top:618px;opacity:.5" width="350" height="297" alt=""></div>
+
+ <form class="screen" id="login" novalidate>
+  <h2 class="a o" style="top:176px">LOGIN</h2>
+  <p class="a err" style="top:277px" role="alert"></p>
+  <label class="a o" for="lu" style="left:390px;top:330px">Username</label><input class="a in" id="lu" style="top:373px" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40">
+  <label class="a o" for="lp" style="left:390px;top:490px">Password</label><input class="a in" id="lp" style="top:539px" type="password" autocomplete="off" maxlength="40">
+  <button type="button" class="a o s" style="right:429px;top:499px" data-go="forgot">Forgot Password?</button>
+  <button class="a go" style="top:656px">Login</button>
+  <button type="button" class="a o s" style="left:494px;top:879px" data-go="signup">Don’t have an account? Sign up!</button>
+ </form>
+
+ <form class="screen" id="signup" novalidate hidden>
+  <h2 class="a o" style="top:176px">Sign Up</h2>
+  <div class="a band" style="top:284px;width:934px"><span class="o">Please create a username and create a password</span></div>
+  <label class="a o" for="su" style="left:390px;top:355px">Username</label><input class="a in" id="su" style="top:405px" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40">
+  <label class="a o" for="sp" style="left:390px;top:521px">Password</label><input class="a in" id="sp" style="top:570px" type="password" autocomplete="off" maxlength="40">
+  <button class="a go" style="top:694px">Sign Up</button>
+  <p class="a err" style="top:778px" role="alert"></p>
+  <button type="button" class="a o s" style="left:551px;top:845px" data-go="login">Already a user? Login!</button>
+ </form>
+
+ <form class="screen" id="forgot" novalidate hidden>
+  <h2 class="a o" style="top:176px">Forgot Password?</h2>
+  <div class="a band" style="top:292px"><span class="o">Please enter your email to receive a verification code</span></div>
+  <img class="a" src="assets/lock.png" style="left:568px;top:362px" width="260" height="285" alt="">
+  <label class="a o" for="fe" style="left:390px;top:640px">Email</label><input class="a in" id="fe" type="email" style="top:690px" autocomplete="off">
+  <p class="a err" style="top:777px;left:390px;width:622px" role="alert"></p>
+  <button class="a o br" style="top:832px">Submit</button>
+  <button type="button" class="a o s" style="left:100px;top:879px" data-go="login">Back to login</button>
+ </form>
+
+ <form class="screen" id="verify" novalidate hidden>
+  <h2 class="a o" style="top:144px">Email Verification</h2>
+  <div class="a band" style="top:249px;width:970px"><span class="o" id="sentto"></span></div>
+  <img class="a" src="assets/envelope.png" style="left:523px;top:282px" width="375" height="334" alt="">
+  <div id="codes"></div>
+  <button type="button" class="a o" id="resend" style="left:0;width:1397px;top:768px;pointer-events:none"><span style="pointer-events:auto">Resend code</span></button>
+  <button class="a o br" style="top:835px">Verify Code</button>
+  <button type="button" class="a o s" style="left:100px;top:879px" data-go="login">Back to login</button>
+ </form>
+
+ <div class="screen" id="home" hidden>
+  <div class="pair"><button class="a tile" style="left:142px" data-go="library" aria-label="Open library"><img class="a" src="assets/cd.png" style="left:22px;top:14px" width="376" height="383" alt=""></button><button class="a bv lab" style="left:251px;top:763px;width:244px;height:122px" data-go="library">LIBRARY</button></div>
+  <div class="pair"><button class="a tile" style="left:834px" data-go="journal" aria-label="Open journal"><img class="a" src="assets/notepad.png" style="left:39px;top:48px" width="303" height="312" alt=""></button><button class="a bv lab" style="left:937px;top:763px;width:244px;height:122px" data-go="journal">JOURNAL</button></div>
+ </div>
+
+ <div class="screen" id="library" hidden>
+  <img class="a" src="assets/music-notes.png" style="left:189px;top:65px" width="279" height="279" alt=""><h2 class="a lib">Library</h2><img class="a" src="assets/music-notes.png" style="left:949px;top:65px" width="279" height="279" alt="">
+  <button class="a bv sq" id="plus" style="left:1324px;top:141px" aria-label="Add albums"></button>
+  <img class="a" src="assets/shelf.png" style="left:85px;top:474px" alt=""><img class="a" src="assets/shelf.png" style="left:793px;top:474px" alt=""><img class="a" src="assets/shelf.png" style="left:85px;top:800px" alt=""><img class="a" src="assets/shelf.png" style="left:793px;top:800px" alt="">
+  <div id="shelves"></div>
+  <div class="a" id="picker" role="dialog" aria-label="Add to your library" hidden>
+   <div class="a bv lab" style="left:140px;top:28px;width:1066px;height:106px;color:var(--ink);font-size:64px;-webkit-text-stroke-color:var(--shade);display:grid;place-items:center">Add to your library</div>
+   <button class="a bv sq x" id="closePick" style="left:1275px;top:35px" aria-label="Close"></button>
+   <div class="a" id="field" tabindex="-1"></div>
+   <button class="a chev" id="chev" style="left:623px;top:594px" aria-label="Scroll albums"><svg width="79" height="40" fill="none" stroke="#7c4d1d" stroke-width="6"><path d="M3 3 39 35 76 3"/></svg></button>
+   <span class="a" id="count" style="left:118px;top:606px;font-size:32px" aria-live="polite"></span>
+   <button class="a bv lab" id="add" style="right:102px;top:587px;width:330px;height:78px;font-size:36px">Add</button>
+  </div>
+ </div>
+
+ <div class="screen" id="journal" hidden>
+  <button class="a" style="left:490px;top:236px" id="openJ" aria-label="Open my music journal"><img src="assets/journal-cover.png" width="459" height="605" alt=""><span class="a" style="left:0;width:459px;top:355px;text-align:center;font:700 40px/48px Pixelify;color:var(--tan);-webkit-text-stroke:1px var(--ink);paint-order:stroke fill;white-space:nowrap">MY MUSIC JOURNAL</span></button>
+ </div>
+
+ <div class="screen" id="book" hidden>
+  <img class="a" id="bookimg" src="assets/journal-open.png" style="left:170px;top:168px" width="1108" height="741" alt="">
+  <button class="a bv sq x" style="left:1313px;top:141px" data-go="journal" aria-label="Close journal"></button>
+  <button class="a bv sq" id="newE" style="left:1139px;top:253px" aria-label="Add an entry"></button>
+  <div class="a ents" id="entries"></div>
+  <span class="a pn" id="pl" style="left:420px;top:798px"></span><span class="a pn" id="pr" style="left:935px;top:798px"></span>
+  <button class="a turn" id="prev" style="left:227px" aria-label="Previous page"><svg width="22" height="30" fill="none" stroke="#7c4d1d" stroke-width="4"><path d="M17 4 5 15 17 26"/></svg></button>
+  <button class="a turn" id="next" style="left:1153px" aria-label="Next page"><svg width="22" height="30" fill="none" stroke="#7c4d1d" stroke-width="4"><path d="M5 4 17 15 5 26"/></svg></button>
+  <form id="compose" hidden><textarea class="a pt" id="thoughts" placeholder="Add your thoughts here" aria-label="Your thoughts" maxlength="1000"></textarea><button class="a bv lab" id="post" style="left:862px;top:590px;width:207px;height:91px" disabled>POST</button></form>
+  <div class="a" id="flip" aria-hidden="true" inert hidden><div class="a" id="leaf"><div class="a face"></div><div class="a face bk"><div class="a ents"></div><span class="a pn" style="left:192px;top:592px"></span></div></div></div>
+ </div>
+
+ <div class="screen" id="profile" hidden>
+  <div class="a bv" style="left:157px;top:156px;width:1127px;height:765px"></div>
+  <button class="a go" id="logout" style="left:1104px;top:170px">Logout</button>
+  <div class="a" style="left:274px;top:328px;width:217px;height:226px;background:#fff;overflow:hidden"><svg width="217" height="226" fill="#d9d9d9"><ellipse cx="109.5" cy="111" rx="40.5" ry="48"/><path d="M109 152 120 173 146 183V226H70V183L98 173Z"/></svg><img class="a" src="assets/headphones.png" style="left:52px;top:42px" width="114" height="98" alt=""></div>
+  <div class="a lab" style="left:232px;width:300px;text-align:center;top:597px">username</div>
+  <h2 class="a lab" style="left:650px;width:551px;text-align:center;top:231px;margin:0">Your Collection</h2>
+  <div class="a" id="coll" style="left:650px;top:291px;width:551px;height:367px;background:var(--shade);border:3px solid #000"></div>
+ </div>
+ <div class="a" id="toast" role="status" hidden><span></span><button>Undo</button></div>
+</div>
+<script src="script.js"></script></body></html>
